@@ -155,9 +155,6 @@
                   decoding="async"
                 />
               </div>
-              <div class="content">
-                <p class="title">${item.title}</p>
-              </div>
             </div>
           `;
           })
@@ -172,8 +169,7 @@
 
       // Initialize Swipers
       let mainSliderSelector = ".main-slider",
-        navSliderSelector = ".nav-slider",
-        interleaveOffset = 0.5;
+        navSliderSelector = ".nav-slider";
 
       let mainSliderOptions = {
         loop: true,
@@ -199,28 +195,10 @@
             this.el.classList.remove("loading");
             this.autoplay.start();
           },
-          slideChangeTransitionStart: function () {
-            // Reset all slide background transforms at transition start
-            const swiper = this;
-            swiper.slides.forEach((slide) => {
-              const bgImg = slide.querySelector(".slide-bgimg");
-              if (bgImg) {
-                bgImg.style.transform = "translateX(0)";
-              }
-            });
-          },
           slideChangeTransitionEnd: function () {
             const swiper = this;
 
-            // Reset background image transforms to ensure slides snap exactly
-            swiper.slides.forEach((slide) => {
-              const bgImg = slide.querySelector(".slide-bgimg");
-              if (bgImg) {
-                bgImg.style.transform = "translateX(0)";
-              }
-            });
-
-            // Handle caption animation
+            // Handle caption animation only
             const captions = swiper.el.querySelectorAll(".caption");
 
             captions.forEach((caption) => {
@@ -228,56 +206,8 @@
             });
 
             const activeSlide = swiper.slides[swiper.activeIndex];
-
             const activeCaption = activeSlide?.querySelector(".caption");
-
             activeCaption?.classList.add("show");
-
-            // Sync nav slider to main slider's real index (accounting for loop)
-            if (navSlider && navSlider.slides) {
-              const realIndex = swiper.realIndex;
-              navSlider.slideToLoop(realIndex, 300, false);
-            }
-          },
-          progress: function () {
-            const swiper = this;
-            // Only apply interleave effect during active transitions
-            if (swiper.animating || swiper.isBeginning || swiper.isEnd) {
-              for (let i = 0; i < swiper.slides.length; i++) {
-                const slideProgress = swiper.slides[i].progress;
-                // Only transform slides that are currently in view (progress between -1 and 1)
-                if (slideProgress > -1 && slideProgress < 1) {
-                  const innerOffset = swiper.width * interleaveOffset;
-                  const innerTranslate = slideProgress * innerOffset;
-                  const bgImg = swiper.slides[i].querySelector(".slide-bgimg");
-                  if (bgImg) {
-                    bgImg.style.transform = "translateX(" + innerTranslate + "px)";
-                  }
-                }
-              }
-            }
-          },
-          touchStart: function () {
-            const swiper = this;
-            // Remove transitions for immediate touch response
-            swiper.slides.forEach((slide) => {
-              slide.style.transition = "";
-              const bgImg = slide.querySelector(".slide-bgimg");
-              if (bgImg) {
-                bgImg.style.transition = "";
-              }
-            });
-          },
-          setTransition: function (speed) {
-            const swiper = this;
-            // Apply transition duration to slides and background images
-            swiper.slides.forEach((slide) => {
-              slide.style.transition = speed + "ms";
-              const bgImg = slide.querySelector(".slide-bgimg");
-              if (bgImg) {
-                bgImg.style.transition = speed + "ms";
-              }
-            });
           },
         },
       };
@@ -305,20 +235,25 @@
           click: function () {
             mainSlider.autoplay.stop();
           },
-          slideChangeTransitionEnd: function () {
-            // Sync main slider when nav slider is clicked/dragged
-            if (mainSlider && this.realIndex !== mainSlider.realIndex) {
-              mainSlider.slideToLoop(this.realIndex, 300, false);
-            }
-          },
         },
       };
       let navSlider = new Swiper(navSliderSelector, navSliderOptions);
 
-      // Unidirectional control: main slider controls nav slider only
-      // This prevents circular controller conflicts that cause misalignment
-      mainSlider.controller.control = navSlider;
-      // navSlider.controller.control = mainSlider; // REMOVED - bidirectional causes issues
+      // NO controller.control - use manual sync via realIndex only
+      // mainSlider.controller.control = navSlider; // REMOVED
+
+      // Manual synchronization using realIndex only
+      mainSlider.on("slideChangeTransitionEnd", function () {
+        if (navSlider && navSlider.slides) {
+          navSlider.slideToLoop(this.realIndex, 300, false);
+        }
+      });
+
+      navSlider.on("slideChangeTransitionEnd", function () {
+        if (mainSlider && this.realIndex !== mainSlider.realIndex) {
+          mainSlider.slideToLoop(this.realIndex, 300, false);
+        }
+      });
 
       // Image loading diagnostics for navigation thumbnails
       setTimeout(() => {
@@ -374,19 +309,9 @@
         opacity: 1;
       }
 
+      /* Hide content in nav slider - thumbnails only */
       .swiper-container.nav-slider .swiper-slide .content {
-        width: 100%;
-        height: 60%;
-      }
-
-      .swiper-container.nav-slider .swiper-slide .content .title {
-        font-size: 20px;
-        color: #fff;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        padding: 0 5px;
+        display: none;
       }
 
       .swiper-container:hover .swiper-button-prev,
@@ -422,8 +347,6 @@
         height: 100%;
         background-position: center;
         background-size: cover;
-        /* Ensure transforms are applied correctly */
-        will-change: transform;
       }
 
       .swiper-slide .entity-img {
