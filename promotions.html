@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Current photography promotions and special offers from PG Creatives."
+    />
+    <title>Promotions - PG Creatives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Red+Hat+Text:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="nav.css" />
+    <style>
+      :root {
+        --ink: #222;
+        --muted: #5b6669;
+        --accent: #28666e;
+        --accent-dark: #1d4f56;
+        --gold: #c9a227;
+        --paper: #f8f9fa;
+        --line: rgba(20, 40, 40, 0.1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Figtree", system-ui, -apple-system, sans-serif;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--ink);
+        background: var(--paper);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 clamp(1.25rem, 4vw, 2rem);
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: min(62vh, 560px);
+        padding: clamp(8rem, 16vh, 11rem) 0 clamp(3rem, 8vw, 5rem);
+        background:
+          radial-gradient(
+            1100px 520px at 12% 0%,
+            rgba(201, 162, 39, 0.22),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 620px at 100% 20%,
+            rgba(40, 102, 110, 0.5),
+            transparent 65%
+          ),
+          #161a1b;
+        color: #fff;
+      }
+
+      .hero .eyebrow {
+        margin: 0 0 0.75rem;
+        font-family: "Red Hat Text", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .hero h1 {
+        margin: 0 0 0.85rem;
+        font-family: "Red Hat Text", sans-serif;
+        font-size: clamp(2.8rem, 8vw, 5.25rem);
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hero p {
+        max-width: 54ch;
+        margin: 0;
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      /* ---------- Sections ---------- */
+      .section {
+        padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+      }
+
+      .section h2 {
+        margin: 0 0 0.6rem;
+        font-family: "Red Hat Text", sans-serif;
+        font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+        line-height: 1.15;
+        color: var(--accent);
+      }
+
+      .section-lead {
+        max-width: 62ch;
+        margin: 0 0 clamp(2rem, 4vw, 3rem);
+        color: var(--muted);
+      }
+
+      /* ---------- Promo cards ---------- */
+      .promo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+        align-items: start;
+      }
+
+      .promo-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow:
+          0 24px 60px -38px rgba(10, 30, 30, 0.55),
+          0 0 0 1px rgba(20, 40, 40, 0.06);
+      }
+
+      .promo-media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem;
+        background: #eef1f2;
+        aspect-ratio: 4 / 5;
+      }
+
+      .promo-media a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .promo-media img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 4px;
+        box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.5);
+        transition: transform 0.5s ease;
+      }
+
+      .promo-media a:hover img,
+      .promo-media a:focus-visible img {
+        transform: scale(1.02);
+      }
+
+      .promo-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: clamp(1.2rem, 3vw, 1.6rem);
+      }
+
+      .promo-body h3 {
+        margin: 0;
+        font-family: "Red Hat Text", sans-serif;
+        font-size: 1.35rem;
+        line-height: 1.2;
+        color: var(--accent);
+      }
+
+      .promo-body p {
+        margin: 0 0 0.9rem;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .promo-link {
+        margin-top: auto;
+        align-self: flex-start;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(40, 102, 110, 0.35);
+        padding-bottom: 0.1rem;
+        transition: border-color 0.25s ease, color 0.25s ease;
+      }
+
+      .promo-link:hover,
+      .promo-link:focus-visible {
+        color: var(--accent-dark);
+        border-color: var(--accent-dark);
+      }
+
+      /* ---------- How to claim ---------- */
+      .steps-section {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: clamp(1.25rem, 3vw, 2rem);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+
+      .steps li {
+        position: relative;
+        padding: 1.5rem 1.5rem 1.5rem 4.25rem;
+        background: var(--paper);
+        border-radius: 14px;
+        box-shadow: 0 0 0 1px var(--line);
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .steps li::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        top: 1.35rem;
+        left: 1.35rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-family: "Red Hat Text", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .steps strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      /* ---------- CTA ---------- */
+      .cta {
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+      }
+
+      .cta h2 {
+        margin: 0 0 0.75rem;
+        font-family: "Red Hat Text", sans-serif;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        color: #fff;
+      }
+
+      .cta p {
+        max-width: 52ch;
+        margin: 0 auto 1.8rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .cta .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.9rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.7rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.03em;
+        transition: background 0.25s ease, transform 0.25s ease;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        background: var(--accent-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn--light {
+        background: #fff;
+        color: var(--accent-dark);
+      }
+
+      .btn--light:hover,
+      .btn--light:focus-visible {
+        background: #eef4f4;
+      }
+
+      .btn--ghost {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.65);
+        color: #fff;
+      }
+
+      .btn--ghost:hover,
+      .btn--ghost:focus-visible {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      /* ---------- Footer ---------- */
+      .site-footer {
+        padding: 2rem 1.25rem;
+        background: #141717;
+        color: rgba(255, 255, 255, 0.65);
+        text-align: center;
+        font-size: 0.88rem;
+      }
+
+      .site-footer p {
+        margin: 0;
+      }
+
+      .site-footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a:focus-visible {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 620px) {
+        .cta .actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Limited-time offers</p>
+        <h1>Promotions</h1>
+        <p>
+          Special sessions and seasonal offers from PG Creatives. Pick your
+          favourite and mention it when you book.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="wrap">
+          <h2>Current Promotions</h2>
+          <p class="section-lead">
+            Tap any flyer to open it at full size and read the complete details.
+          </p>
+
+          <div class="promo-grid">
+            <article class="promo-card">
+              <div class="promo-media">
+                <a
+                  href="promotions/grad%20shoot.png"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src="promotions/grad%20shoot.png"
+                    alt="Graduation photoshoot promotion from PG Creatives"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
+              <div class="promo-body">
+                <h3>Grad Shoot</h3>
+                <p>
+                  Celebrate your milestone with a graduation session that
+                  captures this proud moment.
+                </p>
+                <a
+                  class="promo-link"
+                  href="promotions/grad%20shoot.png"
+                  target="_blank"
+                  rel="noopener"
+                  >View flyer</a
+                >
+              </div>
+            </article>
+
+            <article class="promo-card">
+              <div class="promo-media">
+                <a
+                  href="promotions/Pink%20Cute%20Feminine%20Valentine%27s%20Day%20Sale%20Discount%20Promo%20Offer%20Flyer.png"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src="promotions/Pink%20Cute%20Feminine%20Valentine%27s%20Day%20Sale%20Discount%20Promo%20Offer%20Flyer.png"
+                    alt="Valentine's Day photography promotion from PG Creatives"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
+              <div class="promo-body">
+                <h3>Valentine's Day Promo</h3>
+                <p>
+                  Share the love with a special Valentine's session, perfect for
+                  couples and portraits.
+                </p>
+                <a
+                  class="promo-link"
+                  href="promotions/Pink%20Cute%20Feminine%20Valentine%27s%20Day%20Sale%20Discount%20Promo%20Offer%20Flyer.png"
+                  target="_blank"
+                  rel="noopener"
+                  >View flyer</a
+                >
+              </div>
+            </article>
+
+            <article class="promo-card">
+              <div class="promo-media">
+                <a
+                  href="promotions/pre-birthday%20poster.png"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src="promotions/pre-birthday%20poster.png"
+                    alt="Pre-birthday photoshoot promotion from PG Creatives"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
+              <div class="promo-body">
+                <h3>Pre-Birthday Poster</h3>
+                <p>
+                  Make your birthday extra special with a pre-birthday
+                  photoshoot to set the celebration in motion.
+                </p>
+                <a
+                  class="promo-link"
+                  href="promotions/pre-birthday%20poster.png"
+                  target="_blank"
+                  rel="noopener"
+                  >View flyer</a
+                >
+              </div>
+            </article>
+
+            <article class="promo-card">
+              <div class="promo-media">
+                <a
+                  href="promotions/Pre-birthday%20Quote.png"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img
+                    src="promotions/Pre-birthday%20Quote.png"
+                    alt="Pre-birthday quote graphic from PG Creatives"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
+              <div class="promo-body">
+                <h3>Pre-Birthday Quote</h3>
+                <p>
+                  A little inspiration for your next birthday celebration,
+                  captured in our signature style.
+                </p>
+                <a
+                  class="promo-link"
+                  href="promotions/Pre-birthday%20Quote.png"
+                  target="_blank"
+                  rel="noopener"
+                  >View flyer</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section steps-section">
+        <div class="wrap">
+          <h2>How to Claim</h2>
+          <p class="section-lead">
+            Claiming a promotion is simple. Just follow these three steps.
+          </p>
+
+          <ol class="steps">
+            <li>
+              <strong>Choose your promo</strong>
+              Browse the offers above and pick the one that fits your moment.
+            </li>
+            <li>
+              <strong>Send us the flyer</strong>
+              Message us on Facebook Messenger or LINE and tell us the promo
+              name.
+            </li>
+            <li>
+              <strong>Book your date</strong>
+              We will confirm availability and help you prepare for the session.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="wrap">
+          <h2>Book your promo session</h2>
+          <p>
+            Promotions are subject to availability. Message us today to reserve
+            your preferred date.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn--light"
+              href="https://m.me/PGCreativesThailand"
+              target="_blank"
+              rel="noopener"
+              >Message us</a
+            >
+            <a class="btn btn--ghost" href="pricing.html"
+              >See our packages</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2025 PG Creatives. All rights reserved. &middot;
+        <a href="home.html">Back to home</a>
+      </p>
+    </footer>
+
+    <script src="nav.js"></script>
+  </body>
+</html>
