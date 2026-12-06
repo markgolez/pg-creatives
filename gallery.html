@@ -52,84 +52,72 @@
     {
       imgUrl: "https://i.postimg.cc/zX1fHgdt/156A9285.jpg",
       title: "Wedding Celebration Highlights",
-      caption: "",
+      caption: "Capturing the joy and emotion of your special day",
     },
     {
       imgUrl: "https://i.postimg.cc/VNH6JZTn/156A7140-Edit-2.jpg",
       title: "Stunning Portraits",
-      caption: "",
+      caption: "Elegant portraits that showcase your unique personality",
     },
     {
       imgUrl: "https://i.postimg.cc/QtCNZPbg/0T7A0873-Edit-3.jpg",
-      title: "Shaun Matthews",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      title: "Creative Portrait Session",
+      caption: "Artistic photography with a timeless touch",
     },
     {
       imgUrl: "https://i.postimg.cc/wvCjVy9B/1509.jpg",
-      title: "Shaun Matthews",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      title: "Romantic Couple Shoot",
+      caption: "Intimate moments captured beautifully",
     },
     {
       imgUrl: "https://i.postimg.cc/sx844tnT/0-T7-A9298-Edit.jpg",
-      title: "Shaun Matthews",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      title: "Outdoor Adventure Session",
+      caption: "Natural light photography in stunning locations",
     },
     {
       imgUrl: "https://i.postimg.cc/P5Qv54TQ/0T7A8108.jpg",
       title: "Thai-Inspired Prenup",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      caption: "Pre-wedding memories with cultural elegance",
     },
     {
       imgUrl: "https://i.postimg.cc/RhPD5sgt/0-T7-A8131-Edit.jpg",
-      title: "Shaun Matthews",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      title: "Golden Hour Portraits",
+      caption: "Warm, dreamy lighting for magical portraits",
     },
     {
       imgUrl: "https://i.postimg.cc/XN1ZZJRt/0T7A4923.jpg",
-      title: "Shaun Matthews",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      title: "Candid Wedding Moments",
+      caption: "Unscripted moments that tell your story",
     },
     {
       imgUrl: "https://i.postimg.cc/V5ymj3B0/0T7A7888.jpg",
       title: "Wedding Celebration",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      caption: "Every detail preserved with care",
     },
     {
       imgUrl: "https://i.postimg.cc/BbPJPqDG/0T7A7395.jpg",
-      title: "Shaun Matthews",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      title: "Indoor Studio Session",
+      caption: "Professional studio photography tailored to you",
     },
     {
       imgUrl: "https://i.postimg.cc/7Lz197kC/0T7A4838.jpg",
       title: "Romantic Wedding Memories",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      caption: "Love captured in every frame",
     },
     {
       imgUrl: "https://i.postimg.cc/sXZLp1nK/0T7A3598.jpg",
       title: "Pre-Wedding Preparations",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      caption: "The beautiful anticipation before the big moment",
     },
     {
       imgUrl: "https://i.postimg.cc/KjTyv0SG/0T7A3981.jpg",
       title: "Candid Wedding Shots",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      caption: "Natural, unposed photography at its finest",
     },
     {
       imgUrl: "https://i.postimg.cc/5trGY8m6/0-T7-A4340-2.jpg",
       title: "Scenic Wedding Bliss",
-      caption:
-        "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      caption: "Breathtaking backdrops for your love story",
     },
   ];
 
@@ -266,81 +254,82 @@
 </script>
 
 <!-- CSS for Styling -->
-<style>
-  %transition_all_03s {
-    transition: all 0.3s ease;
-  }
-  %backface_visibility_hidden {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
+  <style>
+    *,
+    *:before,
+    *:after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  *,
-  *:before,
-  *:after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+    .swiper-container {
+      width: 80%;
+      height: 100vh;
+      display: inline-block;
+      vertical-align: top;
+      float: left;
+      transition: opacity 0.6s ease, transform 0.3s ease;
+    }
 
-  .swiper-container {
-    width: 80%;
-    height: 100vh;
-    display: inline-block;
-    vertical-align: top;
-    float: left;
-    transition:
-      opacity 0.6s ease,
-      transform 0.3s ease;
-    &.nav-slider {
+    .swiper-container.nav-slider {
       width: 20%;
       padding-left: 5px;
       padding-right: 5px;
-      .swiper-slide {
-        cursor: pointer;
-        opacity: 0.4;
-        transition: opacity 0.3s ease;
-        &.swiper-slide-active {
-          opacity: 1;
-        }
-        .content {
-          width: 100%;
-          height: 60%;
-          .title {
-            font-size: 20px;
-          }
-        }
-      }
     }
-    &:hover {
-      .swiper-button-prev,
-      .swiper-button-next {
-        transform: translateX(0);
-        opacity: 1;
-        visibility: visible;
-      }
+
+    .swiper-container.nav-slider .swiper-slide {
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    &.loading {
+
+    .swiper-container.nav-slider .swiper-slide.swiper-slide-active {
+      opacity: 1;
+      transform: scale(1.05);
+      z-index: 10;
+    }
+
+    .swiper-container.nav-slider .swiper-slide .content {
+      width: 100%;
+      height: 60%;
+    }
+
+    .swiper-container.nav-slider .swiper-slide .content .title {
+      font-size: 14px;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 5px;
+    }
+
+    .swiper-container:hover .swiper-button-prev,
+    .swiper-container:hover .swiper-button-next {
+      transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .swiper-container.loading {
       opacity: 0;
       visibility: hidden;
     }
-  }
 
-  .slide-bgim,
-  .entity-img {
-    aspect-ratio: 10 / 7;
-    width: 90%;
-  }
-
-  .swiper-container {
-    &.main-slider {
+    .slide-bgimg,
+    .entity-img {
+      aspect-ratio: 10 / 7;
+      width: 90%;
     }
-  }
 
-  .swiper-slide {
-    overflow: hidden;
-    @extend %backface_visibility_hidden;
-    .slide-bgimg {
+    .swiper-slide {
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .swiper-slide .slide-bgimg {
       position: absolute;
       top: 0;
       left: 0;
@@ -349,50 +338,54 @@
       background-position: center;
       background-size: cover;
     }
-    .entity-img {
+
+    .swiper-slide .entity-img {
       display: none;
     }
-    .content {
+
+    .swiper-slide .content {
       position: absolute;
       top: 40%;
       left: 0;
       width: 50%;
       padding-left: 5%;
       color: #fff;
-      .title {
-        font-size: 2.6em;
-        font-weight: bold;
-        margin-bottom: 30px;
-      }
-      .caption {
-        display: block;
-        font-size: 13px;
-        line-height: 1.4;
-        transform: translateX(50px);
-        opacity: 0;
-        transition:
-          opacity 0.3s ease,
-          transform 0.7s ease;
-        &.show {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      }
     }
-  }
 
-  [class^="swiper-button-"] {
-    width: 44px;
-    opacity: 0;
-    visibility: hidden;
-    @extend %transition_all_03s;
-  }
-  .swiper-button-prev {
-    transform: translateX(50px);
-  }
-  .swiper-button-next {
-    transform: translateX(-50px);
-  }
+    .swiper-slide .content .title {
+      font-size: 2.6em;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .swiper-slide .content .caption {
+      display: block;
+      font-size: 13px;
+      line-height: 1.4;
+      transform: translateX(50px);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.7s ease;
+    }
+
+    .swiper-slide .content .caption.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    [class^="swiper-button-"] {
+      width: 44px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .swiper-button-prev {
+      transform: translateX(50px);
+    }
+
+    .swiper-button-next {
+      transform: translateX(-50px);
+    }
   </style>
     <script src="nav.js?v=3"></script>
   </body>
