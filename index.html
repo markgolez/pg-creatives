@@ -257,19 +257,19 @@
     <!-- About Us -->
     <section class="about-section snap" id="about" aria-labelledby="about-title">
       <div class="about-inner">
-        <h2 id="about-title">About Us</h2>
-        <p class="about-lead">
+        <h2 id="about-title" class="hidden">About Us</h2>
+        <p class="about-lead hidden">
           Welcome to PG Creatives, where every moment is transformed into a
           timeless memory. With years of experience in portrait, event, and
           creative photography, our mission is to capture the essence of life’s
           most precious moments with elegance and creativity.
         </p>
-        <p class="about-lead">
+        <p class="about-lead hidden">
           We believe that every image tells a unique story, and we’re here to
           help you preserve yours with professional, high-quality photography
           services.
         </p>
-        <div class="about-team">
+        <div class="about-team hidden">
           <article class="team-card">
             <figure>
               <img
@@ -300,7 +300,7 @@
             </div>
           </article>
         </div>
-        <a class="about-cta" href="gallery.html">View the gallery</a>
+        <a class="about-cta hidden" href="gallery.html">View the gallery</a>
       </div>
     </section>
     <div class="main-section third snap">
@@ -1683,7 +1683,14 @@
               entries.forEach(function (entry) {
                 inView = entry.isIntersecting;
                 if (inView) {
-                  revealImages();
+                  // First entry: reveal the photos, then auto-play once the
+                  // reveal transition finishes. Re-entry: the strip was only
+                  // stopped (not reset) on scroll-out, so resume immediately.
+                  if (revealed) {
+                    startMarquee();
+                  } else {
+                    revealImages();
+                  }
                 } else {
                   stop();
                 }
