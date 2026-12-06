@@ -933,6 +933,9 @@
     <!----- Behind the Scenes Styles ----- -->
     <style>
       .bts-section {
+        /* The home body is a 100vh flex column; without this the section
+           gets shrunk and its overflow:hidden clips the photo strip. */
+        flex: 0 0 auto;
         width: 100%;
         max-width: none;
         min-height: auto;
