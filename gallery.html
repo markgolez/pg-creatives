@@ -270,23 +270,30 @@
       vertical-align: top;
       float: left;
       transition: opacity 0.6s ease, transform 0.3s ease;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
     }
 
     .swiper-container.nav-slider {
       width: 20%;
       padding-left: 5px;
       padding-right: 5px;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      will-change: transform;
     }
 
     .swiper-container.nav-slider .swiper-slide {
       cursor: pointer;
       opacity: 1;
       transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
     }
 
     .swiper-container.nav-slider .swiper-slide.swiper-slide-active {
       opacity: 1;
-      transform: scale(1.05);
+      transform: scale(1.05) translateZ(0);
       z-index: 10;
     }
 
@@ -325,8 +332,8 @@
 
     .swiper-slide {
       overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      /* backface-visibility: hidden; - removes blur on some browsers */
+      /* -webkit-backface-visibility: hidden; */
     }
 
     .swiper-slide .slide-bgimg {
@@ -337,6 +344,10 @@
       height: 100%;
       background-position: center;
       background-size: cover;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
     }
 
     .swiper-slide .entity-img {
