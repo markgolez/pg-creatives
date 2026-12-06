@@ -1548,6 +1548,14 @@
         var originals = Array.prototype.slice.call(strip.children);
         if (!originals.length) return;
 
+        // Initially hide all figures for sequential reveal
+        originals.forEach(function (fig, i) {
+          fig.style.opacity = "0";
+          fig.style.transform = "translateX(-40px)";
+          fig.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          fig.style.transitionDelay = (i * 150) + "ms";
+        });
+
         // Duplicate the photos once so the marquee can loop seamlessly.
         var fragment = document.createDocumentFragment();
         originals.forEach(function (item) {
@@ -1573,6 +1581,7 @@
         var lastTime = null;
         var paused = false;
         var inView = false;
+        var revealed = false;
         var debug = (window.__btsDebug = { ticks: 0, elapsed: 0 });
 
         function measureLoop() {
@@ -1606,7 +1615,7 @@
           frame = window.requestAnimationFrame(tick);
         }
 
-        function start() {
+        function startMarquee() {
           if (frame !== null || reduceMotion.matches || !inView) return;
           measureLoop();
           frame = window.requestAnimationFrame(tick);
@@ -1625,6 +1634,20 @@
 
         function resume() {
           paused = false;
+        }
+
+        function revealImages() {
+          if (revealed) return;
+          revealed = true;
+          originals.forEach(function (fig) {
+            fig.style.opacity = "1";
+            fig.style.transform = "translateX(0)";
+          });
+          // Start marquee after all images are revealed (last image delay + transition duration)
+          var lastIndex = originals.length - 1;
+          var lastDelay = lastIndex * 150;
+          var transitionDuration = 600;
+          setTimeout(startMarquee, lastDelay + transitionDuration + 200);
         }
 
         document.querySelectorAll(".bts-btn").forEach(function (button) {
@@ -1664,7 +1687,7 @@
               entries.forEach(function (entry) {
                 inView = entry.isIntersecting;
                 if (inView) {
-                  start();
+                  revealImages();
                 } else {
                   stop();
                 }
@@ -1674,7 +1697,7 @@
           ).observe(strip);
         } else {
           inView = true;
-          start();
+          revealImages();
         }
 
         window.addEventListener("resize", measureLoop);
@@ -1684,7 +1707,7 @@
             if (reduceMotion.matches) {
               stop();
             } else {
-              start();
+              startMarquee();
             }
           });
         }
