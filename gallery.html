@@ -200,9 +200,11 @@
   let mainSliderOptions = {
     loop: true,
     speed: 1000,
-    // autoplay: {
-    //   delay: 3000,
-    // },
+    initialSlide: 13,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
     loopAdditionalSlides: 14,
     grabCursor: true,
     watchSlidesProgress: true,
@@ -258,6 +260,7 @@
 
   let navSliderOptions = {
     loop: true,
+    initialSlide: 13,
     loopAdditionalSlides: 14,
     speed: 1000,
     spaceBetween: 5,
