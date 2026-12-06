@@ -194,7 +194,8 @@
   document.getElementById("nav-slider-wrapper").innerHTML =
     generateNavSliderSlides(slideData);
 
-  // Initialize Swipers
+  // Initialize Swipers after all assets/layout are ready (avoids cached-image timing issues)
+  function initSliders() {
   let mainSliderSelector = ".main-slider",
     navSliderSelector = ".nav-slider",
     interleaveOffset = 0.5;
@@ -282,6 +283,12 @@
 
   mainSlider.controller.control = navSlider;
   navSlider.controller.control = mainSlider;
+  }
+  if (document.readyState === "complete") {
+    initSliders();
+  } else {
+    window.addEventListener("load", initSliders);
+  }
 </script>
 
 <!-- CSS for Styling -->
