@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="nav.css?v=3" />
 
     <!-- Include Swiper's CSS and JS -->
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/css/swiper.min.css"
-/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/js/swiper.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/css/swiper.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.0.7/js/swiper.min.js"></script>
   </head>
 
   <body>
@@ -29,375 +29,362 @@
     </nav>
 
     <!-- Main Slider -->
-<div class="swiper-container main-slider loading">
-  <div class="swiper-wrapper" id="main-slider-wrapper">
-    <!-- Slides will be inserted dynamically -->
-  </div>
-  <!-- Navigation -->
-  <div class="swiper-button-prev swiper-button-white"></div>
-  <div class="swiper-button-next swiper-button-white"></div>
-</div>
+    <div class="swiper-container main-slider loading">
+      <div class="swiper-wrapper" id="main-slider-wrapper">
+        <!-- Slides will be inserted dynamically -->
+      </div>
+      <!-- Navigation -->
+      <div class="swiper-button-prev swiper-button-white"></div>
+      <div class="swiper-button-next swiper-button-white"></div>
+    </div>
 
-<!-- Thumbnail Slider -->
-<div class="swiper-container nav-slider loading">
-  <div class="swiper-wrapper" role="navigation" id="nav-slider-wrapper">
-    <!-- Thumbnails will be inserted dynamically -->
-  </div>
-</div>
+    <!-- Thumbnail Slider -->
+    <div class="swiper-container nav-slider loading">
+      <div class="swiper-wrapper" role="navigation" id="nav-slider-wrapper">
+        <!-- Thumbnails will be inserted dynamically -->
+      </div>
+    </div>
 
-<!-- JavaScript to dynamically generate slides -->
-<script>
-  // Slide data (image URL, title, and caption for main slider)
-  const slideData = [
-    {
-      imgUrl: "https://i.postimg.cc/zX1fHgdt/156A9285.jpg",
-      title: "Wedding Celebration Highlights",
-      caption: "Capturing the joy and emotion of your special day",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/VNH6JZTn/156A7140-Edit-2.jpg",
-      title: "Stunning Portraits",
-      caption: "Elegant portraits that showcase your unique personality",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/QtCNZPbg/0T7A0873-Edit-3.jpg",
-      title: "Creative Portrait Session",
-      caption: "Artistic photography with a timeless touch",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/wvCjVy9B/1509.jpg",
-      title: "Romantic Couple Shoot",
-      caption: "Intimate moments captured beautifully",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/sx844tnT/0-T7-A9298-Edit.jpg",
-      title: "Outdoor Adventure Session",
-      caption: "Natural light photography in stunning locations",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/P5Qv54TQ/0T7A8108.jpg",
-      title: "Thai-Inspired Prenup",
-      caption: "Pre-wedding memories with cultural elegance",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/RhPD5sgt/0-T7-A8131-Edit.jpg",
-      title: "Golden Hour Portraits",
-      caption: "Warm, dreamy lighting for magical portraits",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/XN1ZZJRt/0T7A4923.jpg",
-      title: "Candid Wedding Moments",
-      caption: "Unscripted moments that tell your story",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/V5ymj3B0/0T7A7888.jpg",
-      title: "Wedding Celebration",
-      caption: "Every detail preserved with care",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/BbPJPqDG/0T7A7395.jpg",
-      title: "Indoor Studio Session",
-      caption: "Professional studio photography tailored to you",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/7Lz197kC/0T7A4838.jpg",
-      title: "Romantic Wedding Memories",
-      caption: "Love captured in every frame",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/sXZLp1nK/0T7A3598.jpg",
-      title: "Pre-Wedding Preparations",
-      caption: "The beautiful anticipation before the big moment",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/KjTyv0SG/0T7A3981.jpg",
-      title: "Candid Wedding Shots",
-      caption: "Natural, unposed photography at its finest",
-    },
-    {
-      imgUrl: "https://i.postimg.cc/5trGY8m6/0-T7-A4340-2.jpg",
-      title: "Scenic Wedding Bliss",
-      caption: "Breathtaking backdrops for your love story",
-    },
-  ];
+    <!-- JavaScript to dynamically generate slides -->
+    <script>
+      // Slide data (image URL, title, and caption for main slider)
+      const slideData = [
+        {
+          imgUrl: "https://i.postimg.cc/zX1fHgdt/156A9285.jpg",
+          title: "Wedding Celebration Highlights",
+          caption: "Capturing the joy and emotion of your special day",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/VNH6JZTn/156A7140-Edit-2.jpg",
+          title: "Stunning Portraits",
+          caption: "Elegant portraits that showcase your unique personality",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/QtCNZPbg/0T7A0873-Edit-3.jpg",
+          title: "Creative Portrait Session",
+          caption: "Artistic photography with a timeless touch",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/wvCjVy9B/1509.jpg",
+          title: "Romantic Couple Shoot",
+          caption: "Intimate moments captured beautifully",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/sx844tnT/0-T7-A9298-Edit.jpg",
+          title: "Outdoor Adventure Session",
+          caption: "Natural light photography in stunning locations",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/P5Qv54TQ/0T7A8108.jpg",
+          title: "Thai-Inspired Prenup",
+          caption: "Pre-wedding memories with cultural elegance",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/RhPD5sgt/0-T7-A8131-Edit.jpg",
+          title: "Golden Hour Portraits",
+          caption: "Warm, dreamy lighting for magical portraits",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/XN1ZZJRt/0T7A4923.jpg",
+          title: "Candid Wedding Moments",
+          caption: "Unscripted moments that tell your story",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/V5ymj3B0/0T7A7888.jpg",
+          title: "Wedding Celebration",
+          caption: "Every detail preserved with care",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/BbPJPqDG/0T7A7395.jpg",
+          title: "Indoor Studio Session",
+          caption: "Professional studio photography tailored to you",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/7Lz197kC/0T7A4838.jpg",
+          title: "Romantic Wedding Memories",
+          caption: "Love captured in every frame",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/sXZLp1nK/0T7A3598.jpg",
+          title: "Pre-Wedding Preparations",
+          caption: "The beautiful anticipation before the big moment",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/KjTyv0SG/0T7A3981.jpg",
+          title: "Candid Wedding Shots",
+          caption: "Natural, unposed photography at its finest",
+        },
+        {
+          imgUrl: "https://i.postimg.cc/5trGY8m6/0-T7-A4340-2.jpg",
+          title: "Scenic Wedding Bliss",
+          caption: "Breathtaking backdrops for your love story",
+        },
+      ];
 
-  // Function to generate slide HTML for main slider
-  function generateMainSliderSlides(data) {
-    return data
-      .map((item) => {
-        return `
-        <div class="swiper-slide">
-          <figure class="slide-bgimg" style="background-image: url(${item.imgUrl});">
-            <img src="${item.imgUrl}" class="entity-img" />
-          </figure>
-          <div class="content">
-            <p class="title">${item.title}</p>
-            <span class="caption">${item.caption}</span>
-          </div>
-        </div>
-      `;
-      })
-      .join("");
-  }
+      // Function to generate slide HTML for main slider
+      function generateMainSliderSlides(data) {
+        return data
+          .map((item) => {
+            return `
+            <div class="swiper-slide">
+              <figure class="slide-bgimg" style="background-image: url(${item.imgUrl});">
+                <img src="${item.imgUrl}" class="entity-img" />
+              </figure>
+              <div class="content">
+                <p class="title">${item.title}</p>
+                <span class="caption">${item.caption}</span>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
 
-  // Function to generate slide HTML for nav slider
-  function generateNavSliderSlides(data) {
-    return data
-      .map((item) => {
-        return `
-        <div class="swiper-slide">
-          <figure class="slide-bgimg" style="background-image: url(${item.imgUrl});">
-            <img src="${item.imgUrl}" class="entity-img" />
-          </figure>
-          <div class="content">
-            <p class="title">${item.title}</p>
-          </div>
-        </div>
-      `;
-      })
-      .join("");
-  }
+      // Function to generate slide HTML for nav slider
+      function generateNavSliderSlides(data) {
+        return data
+          .map((item) => {
+            return `
+            <div class="swiper-slide">
+              <figure class="slide-bgimg" style="background-image: url(${item.imgUrl});">
+                <img src="${item.imgUrl}" class="entity-img" />
+              </figure>
+              <div class="content">
+                <p class="title">${item.title}</p>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+      }
 
-  // Insert generated slides into the corresponding wrappers
-  document.getElementById("main-slider-wrapper").innerHTML =
-    generateMainSliderSlides(slideData);
-  document.getElementById("nav-slider-wrapper").innerHTML =
-    generateNavSliderSlides(slideData);
+      // Insert generated slides into the corresponding wrappers
+      document.getElementById("main-slider-wrapper").innerHTML =
+        generateMainSliderSlides(slideData);
+      document.getElementById("nav-slider-wrapper").innerHTML =
+        generateNavSliderSlides(slideData);
 
-  // Initialize Swipers
-  let mainSliderSelector = ".main-slider",
-    navSliderSelector = ".nav-slider",
-    interleaveOffset = 0.5;
+      // Initialize Swipers
+      let mainSliderSelector = ".main-slider",
+        navSliderSelector = ".nav-slider",
+        interleaveOffset = 0.5;
 
-  let mainSliderOptions = {
-    loop: true,
-    speed: 1000,
-    autoplay: {
-      delay: 3000,
-    },
-    loopAdditionalSlides: 14,
-    grabCursor: true,
-    watchSlidesProgress: true,
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    on: {
-      init: function () {
-        this.autoplay.stop();
-      },
-      imagesReady: function () {
-        this.el.classList.remove("loading");
-        this.autoplay.start();
-      },
-      slideChangeTransitionEnd: function () {
-        let swiper = this,
-          captions = swiper.el.querySelectorAll(".caption");
-        for (let i = 0; i < captions.length; ++i) {
-          captions[i].classList.remove("show");
-        }
-        swiper.slides[swiper.activeIndex]
-          .querySelector(".caption")
-          .classList.add("show");
-      },
-      progress: function () {
-        let swiper = this;
-        for (let i = 0; i < swiper.slides.length; i++) {
-          let slideProgress = swiper.slides[i].progress,
-            innerOffset = swiper.width * interleaveOffset,
-            innerTranslate = slideProgress * innerOffset;
-          swiper.slides[i].querySelector(".slide-bgimg").style.transform =
-            "translateX(" + innerTranslate + "px)";
-        }
-      },
-      touchStart: function () {
-        let swiper = this;
-        for (let i = 0; i < swiper.slides.length; i++) {
-          swiper.slides[i].style.transition = "";
-        }
-      },
-      setTransition: function (speed) {
-        let swiper = this;
-        for (let i = 0; i < swiper.slides.length; i++) {
-          swiper.slides[i].style.transition = speed + "ms";
-          swiper.slides[i].querySelector(".slide-bgimg").style.transition =
-            speed + "ms";
-        }
-      },
-    },
-  };
-  let mainSlider = new Swiper(mainSliderSelector, mainSliderOptions);
+      let mainSliderOptions = {
+        loop: true,
+        speed: 1000,
+        autoplay: {
+          delay: 3000,
+        },
+        loopAdditionalSlides: 14,
+        grabCursor: true,
+        watchSlidesProgress: true,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        on: {
+          init: function () {
+            this.autoplay.stop();
+          },
+          imagesReady: function () {
+            this.el.classList.remove("loading");
+            this.autoplay.start();
+          },
+          slideChangeTransitionEnd: function () {
+            let swiper = this,
+              captions = swiper.el.querySelectorAll(".caption");
+            for (let i = 0; i < captions.length; ++i) {
+              captions[i].classList.remove("show");
+            }
+            swiper.slides[swiper.activeIndex]
+              .querySelector(".caption")
+              .classList.add("show");
+          },
+          progress: function () {
+            let swiper = this;
+            for (let i = 0; i < swiper.slides.length; i++) {
+              let slideProgress = swiper.slides[i].progress,
+                innerOffset = swiper.width * interleaveOffset,
+                innerTranslate = slideProgress * innerOffset;
+              swiper.slides[i].querySelector(".slide-bgimg").style.transform =
+                "translateX(" + innerTranslate + "px)";
+            }
+          },
+          touchStart: function () {
+            let swiper = this;
+            for (let i = 0; i < swiper.slides.length; i++) {
+              swiper.slides[i].style.transition = "";
+            }
+          },
+          setTransition: function (speed) {
+            let swiper = this;
+            for (let i = 0; i < swiper.slides.length; i++) {
+              swiper.slides[i].style.transition = speed + "ms";
+              swiper.slides[i].querySelector(".slide-bgimg").style.transition =
+                speed + "ms";
+            }
+          },
+        },
+      };
+      let mainSlider = new Swiper(mainSliderSelector, mainSliderOptions);
 
-  let navSliderOptions = {
-    loop: true,
-    loopAdditionalSlides: 14,
-    speed: 1000,
-    spaceBetween: 5,
-    slidesPerView: 5,
-    centeredSlides: true,
-    touchRatio: 0.2,
-    slideToClickedSlide: true,
-    direction: "vertical",
-    on: {
-      imagesReady: function () {
-        this.el.classList.remove("loading");
-      },
-      click: function () {
-        mainSlider.autoplay.stop();
-      },
-    },
-  };
-  let navSlider = new Swiper(navSliderSelector, navSliderOptions);
+      let navSliderOptions = {
+        loop: true,
+        loopAdditionalSlides: 14,
+        speed: 1000,
+        spaceBetween: 5,
+        slidesPerView: 5,
+        centeredSlides: true,
+        touchRatio: 0.2,
+        slideToClickedSlide: true,
+        direction: "vertical",
+        on: {
+          imagesReady: function () {
+            this.el.classList.remove("loading");
+          },
+          click: function () {
+            mainSlider.autoplay.stop();
+          },
+        },
+      };
+      let navSlider = new Swiper(navSliderSelector, navSliderOptions);
 
-  mainSlider.controller.control = navSlider;
-  navSlider.controller.control = mainSlider;
-</script>
+      mainSlider.controller.control = navSlider;
+      navSlider.controller.control = mainSlider;
+    </script>
 
-<!-- CSS for Styling -->
-  <style>
-    *,
-    *:before,
-    *:after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <!-- CSS for Styling -->
+    <style>
+      *,
+      *:before,
+      *:after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    .swiper-container {
-      width: 80%;
-      height: 100vh;
-      display: inline-block;
-      vertical-align: top;
-      float: left;
-      transition: opacity 0.6s ease, transform 0.3s ease;
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
-    }
+      .swiper-container {
+        width: 80%;
+        height: 100vh;
+        display: inline-block;
+        vertical-align: top;
+        float: left;
+        transition: opacity 0.6s ease, transform 0.3s ease;
+      }
 
-    .swiper-container.nav-slider {
-      width: 20%;
-      padding-left: 5px;
-      padding-right: 5px;
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
-      will-change: transform;
-    }
+      .swiper-container.nav-slider {
+        width: 20%;
+        padding-left: 5px;
+        padding-right: 5px;
+      }
 
-    .swiper-container.nav-slider .swiper-slide {
-      cursor: pointer;
-      opacity: 1;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
-    }
+      .swiper-container.nav-slider .swiper-slide {
+        cursor: pointer;
+        opacity: 0.4;
+        transition: opacity 0.3s ease;
+      }
 
-    .swiper-container.nav-slider .swiper-slide.swiper-slide-active {
-      opacity: 1;
-      transform: scale(1.05) translateZ(0);
-      z-index: 10;
-    }
+      .swiper-container.nav-slider .swiper-slide.swiper-slide-active {
+        opacity: 1;
+      }
 
-    .swiper-container.nav-slider .swiper-slide .content {
-      width: 100%;
-      height: 60%;
-    }
+      .swiper-container.nav-slider .swiper-slide .content {
+        width: 100%;
+        height: 60%;
+      }
 
-    .swiper-container.nav-slider .swiper-slide .content .title {
-      font-size: 14px;
-      color: #fff;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.7);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 0 5px;
-    }
+      .swiper-container.nav-slider .swiper-slide .content .title {
+        font-size: 20px;
+        color: #fff;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0 5px;
+      }
 
-    .swiper-container:hover .swiper-button-prev,
-    .swiper-container:hover .swiper-button-next {
-      transform: translateX(0);
-      opacity: 1;
-      visibility: visible;
-    }
+      .swiper-container:hover .swiper-button-prev,
+      .swiper-container:hover .swiper-button-next {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+      }
 
-    .swiper-container.loading {
-      opacity: 0;
-      visibility: hidden;
-    }
+      .swiper-container.loading {
+        opacity: 0;
+        visibility: hidden;
+      }
 
-    .slide-bgimg,
-    .entity-img {
-      aspect-ratio: 10 / 7;
-      width: 90%;
-    }
+      .slide-bgim,
+      .entity-img {
+        aspect-ratio: 10 / 7;
+        width: 90%;
+      }
 
-    .swiper-slide {
-      overflow: hidden;
-      /* backface-visibility: hidden; - removes blur on some browsers */
-      /* -webkit-backface-visibility: hidden; */
-    }
+      .swiper-slide {
+        overflow: hidden;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
 
-    .swiper-slide .slide-bgimg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-position: center;
-      background-size: cover;
-      transform: translateZ(0);
-      -webkit-transform: translateZ(0);
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: crisp-edges;
-    }
+      .swiper-slide .slide-bgimg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: cover;
+      }
 
-    .swiper-slide .entity-img {
-      display: none;
-    }
+      .swiper-slide .entity-img {
+        display: none;
+      }
 
-    .swiper-slide .content {
-      position: absolute;
-      top: 40%;
-      left: 0;
-      width: 50%;
-      padding-left: 5%;
-      color: #fff;
-    }
+      .swiper-slide .content {
+        position: absolute;
+        top: 40%;
+        left: 0;
+        width: 50%;
+        padding-left: 5%;
+        color: #fff;
+      }
 
-    .swiper-slide .content .title {
-      font-size: 2.6em;
-      font-weight: bold;
-      margin-bottom: 30px;
-    }
+      .swiper-slide .content .title {
+        font-size: 2.6em;
+        font-weight: bold;
+        margin-bottom: 30px;
+      }
 
-    .swiper-slide .content .caption {
-      display: block;
-      font-size: 13px;
-      line-height: 1.4;
-      transform: translateX(50px);
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.7s ease;
-    }
+      .swiper-slide .content .caption {
+        display: block;
+        font-size: 13px;
+        line-height: 1.4;
+        transform: translateX(50px);
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.7s ease;
+      }
 
-    .swiper-slide .content .caption.show {
-      transform: translateX(0);
-      opacity: 1;
-    }
+      .swiper-slide .content .caption.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
 
-    [class^="swiper-button-"] {
-      width: 44px;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
+      [class^="swiper-button-"] {
+        width: 44px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
 
-    .swiper-button-prev {
-      transform: translateX(50px);
-    }
+      .swiper-button-prev {
+        transform: translateX(50px);
+      }
 
-    .swiper-button-next {
-      transform: translateX(-50px);
-    }
-  </style>
+      .swiper-button-next {
+        transform: translateX(-50px);
+      }
+    </style>
     <script src="nav.js?v=3"></script>
   </body>
 </html>
