@@ -8,7 +8,7 @@
   "use strict";
 
   var pages = [
-    { label: "Home", href: "home.html", files: ["home.html", "index.html", ""] },
+    { label: "Home", href: "index.html", files: ["index.html", ""] },
     { label: "Gallery", href: "gallery.html", files: ["gallery.html"] },
     { label: "About Us", href: "aboutUs.html", files: ["aboutus.html"] },
     { label: "Pricing", href: "pricing.html", files: ["pricing.html"] },
@@ -45,7 +45,7 @@
   nav.id = "site-nav";
   nav.setAttribute("aria-label", "Main navigation");
   nav.innerHTML =
-    '<a class="nav-brand" href="home.html" aria-label="PG Creatives home">' +
+    '<a class="nav-brand" href="index.html" aria-label="PG Creatives home">' +
     '<span class="nav-brand-mark" aria-hidden="true">PG</span>' +
     '<span class="nav-brand-text">Creatives</span>' +
     "</a>" +

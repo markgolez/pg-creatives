@@ -3,16 +3,1084 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>PG Creatives | Preserving Memories Forever</title>
-    <meta http-equiv="refresh" content="0; url=home.html" />
-    <link rel="canonical" href="home.html" />
-    <script>
-      window.location.replace("home.html");
-    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="nav.css" />
+
+    <script
+      async
+      defer
+      src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.2"
+    ></script>
   </head>
+
   <body>
-    <p>
-      <a href="home.html">Continue to PG Creatives</a>
-    </p>
+    <div class="main-section first snap">
+      <h1 class="hidden">PG Creatives</h1>
+      <p class="hidden">Preserving Memories Forever</p>
+      <a href="gallery.html" class="hidden"
+        >Gallery</a
+      >
+    </div>
+    <div class="blank snap">
+      <section class="services-section hidden">
+        <h2 class="hidden">Our Photography</h2>
+        <p class="hidden">
+          At PG Creatives, we offer a range of services tailored to your unique
+          needs. Whether it’s capturing the magic of your wedding, creating
+          beautiful memories during your maternity journey, or offering creative
+          shoots to showcase your style, our team is dedicated to delivering
+          stunning, high-quality images that will last a lifetime. Let us be a
+          part of your special moments.
+        </p>
+      </section>
+    </div>
+    <div class="services-section-wrapper snap">
+      <h2 class="hidden">Our Services</h2>
+      <div class="main-section second snap" id="card-container"></div>
+    </div>
+    <!-- Behind the Scenes -->
+    <section class="bts-section snap" aria-labelledby="bts-title">
+      <div class="bts-inner">
+        <h2 class="hidden" id="bts-title">Behind the Scenes</h2>
+        <p class="bts-lead hidden">
+          The laughs, the light checks and the in-between moments that make
+          every shoot memorable.
+        </p>
+        <div class="bts-controls">
+          <button
+            type="button"
+            class="bts-btn"
+            data-dir="prev"
+            aria-label="Scroll photos left"
+          >
+            &#8592;
+          </button>
+          <button
+            type="button"
+            class="bts-btn"
+            data-dir="next"
+            aria-label="Scroll photos right"
+          >
+            &#8594;
+          </button>
+        </div>
+      </div>
+      <div
+        class="bts-strip"
+        tabindex="0"
+        aria-label="Behind the scenes photo gallery"
+      >
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/0T7A0338.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/156A0388.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/156A2350.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/156A2363.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7282.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7283.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7317.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7327.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7330.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7450.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7459.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7519.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7542.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7561.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7568.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7652.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7666.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7667.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_7868.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_8456.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_8546.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_8628.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+        <figure>
+          <img
+            src="behindTheScenes/thumbs/IMG_8655.jpg"
+            alt="Behind the scenes at a PG Creatives photo shoot"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </section>
+    <div class="blank"></div>
+    <div class="main-section third snap">
+      <h1 class="hidden">Testimonials</h1>
+      <div class="carousel">
+        <div class="carousel-item">
+          <div class="testi">
+            <div
+              class="fb-post"
+              data-width="350"
+              data-href="https://www.facebook.com/annaleah.ramos.58/posts/5243100819035065?ref=embed_post"
+            ></div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testi">
+            <div
+              class="fb-post"
+              data-width="350"
+              data-href="https://www.facebook.com/krsnnrzn/posts/5786615978027440?ref=embed_post"
+            ></div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testi">
+            <div
+              class="fb-post"
+              data-width="350"
+              data-href="https://www.facebook.com/chantal.fernando.7/posts/10161106932850878?ref=embed_post"
+            ></div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testi">
+            <div
+              class="fb-post"
+              data-width="350"
+              data-href="https://www.facebook.com/head2toesalonbangkok/posts/818448410291223?ref=embed_post"
+            ></div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testi">
+            <div
+              class="fb-post"
+              data-width="350"
+              data-href="https://www.facebook.com/damafae21/posts/554137460312231?ref=embed_post"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="blank"></div>
+      <div class="main-section fourth"></div>
+      <div class="blank"></div> -->
+
+    <!-- Footer Section -->
+    <footer class="snap">
+      <div class="social-media">
+        <a
+          class="glassIco email"
+          href=""
+          onclick="
+            copyEmail();
+            return false;
+          "
+          ><i class="fa fa-envelope"></i
+        ></a>
+        <a
+          class="glassIco line"
+          href="https://line.me/R/ti/p/mark.g0lez"
+          target="_blank"
+          ><i class="fab fa-line"></i
+        ></a>
+        <a
+          class="glassIco messenger"
+          href="https://m.me/PGCreativesThailand"
+          target="_blank"
+          ><i class="fab fa-facebook-messenger"></i
+        ></a>
+        <a
+          class="glassIco facebook"
+          href="https://www.facebook.com/PGCreativesThailand"
+          ><i class="fab fa-facebook"></i
+        ></a>
+        <a class="glassIco instagram" href="#"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a class="glassIco tiktok" href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <div class="copyrights">
+        <p>&copy; 2025 PG Creatives. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      function copyEmail() {
+        var email = "pearlygolezcreatives@gmail.com";
+        var tempInput = document.createElement("input");
+        document.body.appendChild(tempInput);
+        tempInput.value = email;
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999); // Mobile devices
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        alert("Email copied to clipboard: " + email);
+      }
+    </script>
+
+    <script>
+      const cardData = [
+        {
+          imgClass: "img-first",
+          imgUrl: "https://i.postimg.cc/wMr3nf59/0T7A4921.jpg",
+          title: "Wedding Photography",
+          description:
+            "Capture the magic of your wedding day with timeless, candid moments.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-second",
+          imgUrl: "https://i.postimg.cc/P5Qv54TQ/0T7A8108.jpg",
+          title: "Prenup Photography",
+          description:
+            "Celebrate your love story with a creative and intimate pre-wedding shoot.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-third",
+          imgUrl: "https://i.postimg.cc/Jnnrm3z0/0-T7-A7149-Edit.jpg",
+          title: "Creative Shoot",
+          description:
+            "Bring your vision to life with a unique and artistic photoshoot.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-fourth",
+          imgUrl: "https://i.postimg.cc/BbPJPqDG/0T7A7395.jpg",
+          title: "Indoor/Outdoor Shoot",
+          description:
+            "Perfect photos, whether indoors or outdoors, tailored to your style.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-fifth",
+          imgUrl: "https://i.postimg.cc/KjTyv0SG/0T7A3981.jpg",
+          title: "Events Photography",
+          description:
+            "Capture the joy and highlights of your event with stunning photography.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-sixth",
+          imgUrl: "https://i.postimg.cc/R06WXLxc/0-T7-A8294-Edit.jpg",
+          title: "Maternity Photography",
+          description:
+            "Celebrate the beauty of motherhood with elegant maternity portraits.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-seventh",
+          imgUrl: "https://i.postimg.cc/Pf0w3JSY/0T7A7589.jpg",
+          title: "Christening Events",
+          description:
+            "Preserve sacred moments of your child's christening with timeless photography.",
+          link: "gallery.html",
+        },
+        {
+          imgClass: "img-eighth",
+          imgUrl: "https://i.postimg.cc/VNH6JZTn/156A7140-Edit-2.jpg",
+          title: "Studio Photography",
+          description:
+            "Capture your stunning portraits showcasing your unique personality.",
+          link: "gallery.html",
+        },
+      ];
+
+      const cardContainer = document.getElementById("card-container");
+
+      cardData.forEach((card) => {
+        const cardElement = document.createElement("div");
+        cardElement.classList.add("item", "hidden");
+
+        cardElement.innerHTML = `
+          <div class="img ${card.imgClass}" style="background-image: url(${card.imgUrl})"></div>
+          <div class="card">
+            <h3>${card.title}</h3>
+            <p>${card.description}</p>
+            <a href="${card.link}">Gallery</a>
+          </div>
+        `;
+
+        cardContainer.appendChild(cardElement);
+      });
+    </script>
+
+    <!-- Body Styles -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;700&display=swap");
+
+      :root {
+        --color1: #333;
+        --color2: #fff;
+      }
+
+      body {
+        font-family: "Red Hat Text", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: var(--color1);
+        scroll-snap-type: y mandatory; /* Enables vertical snap scrolling */
+        overflow-y: scroll; /* Enables scrolling */
+        height: 100vh; /* Full viewport height */
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      .snap {
+        scroll-snap-align: start; /* Snaps each section to the start */
+      }
+
+      .main-section {
+        /* Each section takes full screen */
+        font-size: 2rem;
+        margin: 0;
+        text-align: center;
+        color: var(--color1);
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .first,
+      .third {
+        background-image: url(https://i.postimg.cc/W1wTkYDt/0-T7-A3430-3.jpg);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .first h1 {
+        font-size: 6rem;
+        margin: 0;
+      }
+      .first p {
+        margin: 0 0 10px 0;
+        padding: 0;
+      }
+
+      .blank {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 500px;
+        background-color: var(--color2);
+      }
+
+      .main-section p {
+        font-size: 1.4rem;
+        color: var(--color2);
+      }
+
+      h1,
+      h2 {
+        font-weight: 700;
+        font-size: 3rem;
+        color: var(--color2);
+      }
+
+      p {
+        max-width: 52ch;
+        line-height: 1.5;
+        padding: 1em;
+        color: var(--color2);
+      }
+
+      a {
+        display: inline-block;
+        padding: 1em 3.5em;
+        background-color: var(--color1);
+        color: var(--color2);
+        text-decoration: none;
+        text-transform: uppercase;
+        border-radius: 0.3em;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        font-size: 0.875rem;
+      }
+
+      section {
+        max-width: 1000px;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      section p {
+        font-size: 1rem;
+        max-width: 700px;
+        margin: 0 auto 1rem auto;
+        color: #555;
+      }
+
+      .services-section > h2,
+      p {
+        color: var(--color1);
+      }
+
+      .services-section-wrapper {
+        width: 100%;
+        height: 1200px;
+        display: flex;
+        flex-wrap: wrap;
+        background-image: url(https://i.postimg.cc/gcQ0Mwv7/X-K09159-Edit.jpg);
+        background-attachment: fixed;
+        background-size: cover;
+        flex-direction: row;
+        justify-content: center;
+      }
+      .second {
+        flex-wrap: wrap;
+        height: 1000px;
+        display: flex;
+        flex-direction: row;
+        overflow-y: scroll;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        justify-content: center;
+      }
+      .third {
+        margin: 0;
+        padding: 0;
+      }
+
+      h3 {
+        font-weight: 700;
+        font-size: 1.4rem;
+        margin-top: 1em;
+      }
+
+      .card {
+        box-shadow: none;
+      }
+
+      .card > a {
+        margin-bottom: 2em;
+      }
+
+      .item {
+        opacity: 0;
+        margin: 3rem;
+        display: flex;
+        height: 350px;
+        max-width: 230px;
+        background-color: white;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+        border-radius: 0.5em;
+        box-shadow: 0px 29px 38px -15px rgba(0, 0, 0, 0.43);
+      }
+
+      /* .card {
+        border-radius: 0.5em;
+      } */
+
+      .card > p,
+      .card > h3 {
+        color: var(--color1);
+        margin: 0;
+        padding: 0.5em, 2em;
+        font-size: 1rem;
+      }
+
+      .card > h3 {
+        margin-top: 0.5em;
+      }
+
+      .card > p {
+        min-height: 60px;
+      }
+
+      .img {
+        aspect-ratio: 10 / 7;
+        width: 100%;
+        background-color: lightgrey;
+        background-size: cover;
+        background-position: center;
+
+        /* border-radius: 0.3em; */
+      }
+      .img:hover {
+        transform: scale(1.05);
+        transition: transform 0.3s ease;
+      }
+
+      .img-sixth {
+        background-image: url(https://i.postimg.cc/R06WXLxc/0-T7-A8294-Edit.jpg);
+        background-position-y: 10%, center;
+      }
+
+      /* Hidden Class (initially invisible) */
+      .hidden {
+        opacity: 0;
+        transform: translateY(30px); /* Slight downward shift */
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease; /* Add transition */
+      }
+
+      /* Visible class (when element is in view) */
+      .visible {
+        opacity: 1;
+        transform: translateY(0); /* Return to normal position */
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding-bottom: 20px;
+      }
+
+      @media (max-width: 800px) {
+        .item {
+          height: 340px;
+        }
+        .first h1 {
+          font-size: 3rem;
+        }
+        .glassIco {
+          width: 60px;
+          height: 40px;
+        }
+        .social-media a {
+          flex: 1 1 calc(33.33% - 10px); /* 3 items per row */
+        }
+      }
+
+      /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+      @media (max-width: 600px) {
+        .column {
+          flex: 100%;
+        }
+
+        .glassIco {
+          width: 60px;
+          height: 40px;
+        }
+        .social-media a {
+          flex: 1 1 calc(50% - 10px); /* 2 items per row */
+        }
+      }
+    </style>
+    <!----- Fade in animation ----- -->
+    <script>
+      // JavaScript: Scroll-triggered animation after the page fully loads
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          const observer = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible"); // Add 'visible' class when in view
+                  observer.unobserve(entry.target); // Stop observing after the animation triggers
+                }
+              });
+            },
+            { threshold: 0.1 }, // Trigger when 10% of the element is visible
+          );
+
+          // Observe all hidden elements
+          const hiddenElements = document.querySelectorAll(".hidden");
+          hiddenElements.forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`; // Add staggered delay
+            observer.observe(el);
+          });
+        }, 800);
+      });
+    </script>
+
+    <!----- Testimonials Script ----- -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <!----- Carousel animation ----- -->
+    <script>
+      $(document).ready(function () {
+        $(".carousel").carousel({
+          padding: 200,
+        });
+        autoplay();
+        function autoplay() {
+          $(".carousel").carousel("next");
+          setTimeout(autoplay, 4500);
+        }
+      });
+    </script>
+    <!-- Testimonials Styles -->
+    <style>
+      .carousel {
+        height: 550px;
+        perspective: 250px;
+      }
+      .testi {
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+      }
+
+      .carousel .carousel-item {
+        background: var(--color2);
+        width: 385px;
+        height: 300px;
+        padding: 1rem;
+        text-align: center;
+        border-radius: 15px;
+      }
+      .carousel-item {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .img-area {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 50%;
+        border: inset 8px deepskyblue;
+      }
+      .img-area img {
+        width: 100%;
+      }
+      .testi p {
+        margin: 0.5rem;
+        padding: 0.5rem;
+        color: var(--color1);
+        line-height: 1.9;
+        margin-top: 5px;
+        font-size: 12px;
+      }
+      .testi h4 {
+        font-size: 20px;
+        margin: 0;
+        color: #000;
+      }
+      .testi h5 {
+        color: #000;
+        font-size: 14px;
+        letter-spacing: 5px;
+        margin: 7px 0;
+      }
+      @media (max-width: 800px) {
+        .carousel {
+        }
+        .carousel-item {
+        }
+        .testi {
+        }
+      }
+      /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+      @media (max-width: 600px) {
+        .carousel-item {
+        }
+        .testi {
+        }
+      }
+    </style>
+    <!----- Social Media Styles ----- -->
+    <style>
+      .social-media {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+        height: 200px;
+        /*background-image: linear-gradient(135deg, #f97794 10%, #623aa2 100%);*/
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .social-media a {
+        padding: 15px 20px;
+        border-radius: 5px;
+        text-align: center;
+        flex: 1 1 calc(16.66% - 10px); /* 6 items per row */
+        min-width: 120px; /* Prevents excessive shrinking */
+      }
+
+      .copyrights {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+      }
+      .copyrights p {
+        color: var(--color2);
+        margin-bottom: 2rem;
+
+        /* padding-bottom: 3rem; */
+      }
+
+      .glassIco {
+        --width: 80px;
+        box-sizing: border-box;
+        transition: 200ms;
+        max-width: var(--width);
+        max-height: var(--width);
+        color: #fff;
+        font-size: 30px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(2px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-right-color: rgba(255, 255, 255, 0.1);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        margin: 20px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .glassIco:before {
+        content: "";
+        position: absolute;
+        display: block;
+        width: 50%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.5);
+        filter: blur(0px);
+        transition: 400ms;
+        transform: skewX(45deg) translateX(calc(var(--width) + 50%));
+      }
+
+      .email:hover {
+        background: linear-gradient(
+          -120deg,
+          #4285f4,
+          #34a853,
+          #fbbc05,
+          #ea4335
+        );
+      }
+
+      .line:hover {
+        background: #00c300;
+      }
+      .messenger:hover {
+        background: linear-gradient(45deg, #0084ff, #a32cc4);
+      }
+
+      .facebook:hover {
+        background: #1877f2;
+      }
+
+      .instagram:hover {
+        background: linear-gradient(
+          45deg,
+          #405de6,
+          #5851db,
+          #833ab4,
+          #c13584,
+          #e1306c,
+          #fd1d1d
+        );
+      }
+
+      .tiktok:hover {
+        background: black;
+      }
+
+      .glassIco:hover:before {
+        transform: skewX(45deg) translateX(calc(var(--width) * -1 - 50%));
+      }
+
+      .glassIco > * {
+        opacity: 0.8;
+      }
+    </style>
+
+    <!----- Behind the Scenes Styles ----- -->
+    <style>
+      .bts-section {
+        width: 100%;
+        max-width: none;
+        min-height: auto;
+        margin: 0;
+        padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+        background-color: #1b1b1b;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .bts-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .bts-inner h2 {
+        margin: 0 0 0.75rem;
+      }
+
+      .bts-lead {
+        max-width: 58ch;
+        margin: 0 auto 1.5rem;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .bts-controls {
+        display: flex;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+
+      .bts-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        background: transparent;
+        color: #fff;
+        font-size: 1.1rem;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+
+      .bts-btn:hover,
+      .bts-btn:focus-visible {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #fff;
+        transform: translateY(-1px);
+      }
+
+      .bts-strip {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding: 0.5rem clamp(1.5rem, 6vw, 5rem) 1.5rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .bts-strip::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      .bts-strip::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+      }
+
+      .bts-strip:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.6);
+        outline-offset: -2px;
+      }
+
+      .bts-strip figure {
+        flex: 0 0 auto;
+        width: 260px;
+        height: 340px;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 0.5em;
+        background: #2a2a2a;
+        box-shadow: 0 20px 30px -18px rgba(0, 0, 0, 0.7);
+        scroll-snap-align: center;
+      }
+
+      .bts-strip img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.95);
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      .bts-strip figure:hover img {
+        transform: scale(1.05);
+        filter: saturate(1.1);
+      }
+
+      @media (max-width: 800px) {
+        .bts-strip figure {
+          width: 200px;
+          height: 270px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bts-btn,
+        .bts-strip img {
+          transition: none;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        var strip = document.querySelector(".bts-strip");
+        if (!strip) return;
+        document.querySelectorAll(".bts-btn").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var direction =
+              button.getAttribute("data-dir") === "next" ? 1 : -1;
+            strip.scrollBy({
+              left: direction * Math.min(strip.clientWidth * 0.8, 720),
+              behavior: "smooth",
+            });
+          });
+        });
+      })();
+    </script>
+    <script src="nav.js"></script>
   </body>
 </html>
