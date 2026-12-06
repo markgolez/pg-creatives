@@ -200,9 +200,9 @@
   let mainSliderOptions = {
     loop: true,
     speed: 1000,
-    autoplay: {
-      delay: 3000,
-    },
+    // autoplay: {
+    //   delay: 3000,
+    // },
     loopAdditionalSlides: 14,
     grabCursor: true,
     watchSlidesProgress: true,
@@ -212,12 +212,12 @@
     },
     on: {
       init: function () {
-        this.autoplay.stop();
+        // this.autoplay.stop();
       },
-      imagesReady: function () {
-        this.el.classList.remove("loading");
-        this.autoplay.start();
-      },
+        imagesReady: function () {
+          this.el.classList.remove("loading");
+          // this.autoplay.start();
+        },
       slideChangeTransitionEnd: function () {
         let swiper = this,
           captions = swiper.el.querySelectorAll(".caption");
@@ -271,7 +271,7 @@
         this.el.classList.remove("loading");
       },
       click: function () {
-        mainSlider.autoplay.stop();
+        // mainSlider.autoplay.stop();
       },
     },
   };
