@@ -199,9 +199,28 @@
             this.el.classList.remove("loading");
             this.autoplay.start();
           },
+          slideChangeTransitionStart: function () {
+            // Reset all slide background transforms at transition start
+            const swiper = this;
+            swiper.slides.forEach((slide) => {
+              const bgImg = slide.querySelector(".slide-bgimg");
+              if (bgImg) {
+                bgImg.style.transform = "translateX(0)";
+              }
+            });
+          },
           slideChangeTransitionEnd: function () {
             const swiper = this;
 
+            // Reset background image transforms to ensure slides snap exactly
+            swiper.slides.forEach((slide) => {
+              const bgImg = slide.querySelector(".slide-bgimg");
+              if (bgImg) {
+                bgImg.style.transform = "translateX(0)";
+              }
+            });
+
+            // Handle caption animation
             const captions = swiper.el.querySelectorAll(".caption");
 
             captions.forEach((caption) => {
@@ -213,30 +232,52 @@
             const activeCaption = activeSlide?.querySelector(".caption");
 
             activeCaption?.classList.add("show");
+
+            // Sync nav slider to main slider's real index (accounting for loop)
+            if (navSlider && navSlider.slides) {
+              const realIndex = swiper.realIndex;
+              navSlider.slideToLoop(realIndex, 300, false);
+            }
           },
           progress: function () {
-            let swiper = this;
-            for (let i = 0; i < swiper.slides.length; i++) {
-              let slideProgress = swiper.slides[i].progress,
-                innerOffset = swiper.width * interleaveOffset,
-                innerTranslate = slideProgress * innerOffset;
-              swiper.slides[i].querySelector(".slide-bgimg").style.transform =
-                "translateX(" + innerTranslate + "px)";
+            const swiper = this;
+            // Only apply interleave effect during active transitions
+            if (swiper.animating || swiper.isBeginning || swiper.isEnd) {
+              for (let i = 0; i < swiper.slides.length; i++) {
+                const slideProgress = swiper.slides[i].progress;
+                // Only transform slides that are currently in view (progress between -1 and 1)
+                if (slideProgress > -1 && slideProgress < 1) {
+                  const innerOffset = swiper.width * interleaveOffset;
+                  const innerTranslate = slideProgress * innerOffset;
+                  const bgImg = swiper.slides[i].querySelector(".slide-bgimg");
+                  if (bgImg) {
+                    bgImg.style.transform = "translateX(" + innerTranslate + "px)";
+                  }
+                }
+              }
             }
           },
           touchStart: function () {
-            let swiper = this;
-            for (let i = 0; i < swiper.slides.length; i++) {
-              swiper.slides[i].style.transition = "";
-            }
+            const swiper = this;
+            // Remove transitions for immediate touch response
+            swiper.slides.forEach((slide) => {
+              slide.style.transition = "";
+              const bgImg = slide.querySelector(".slide-bgimg");
+              if (bgImg) {
+                bgImg.style.transition = "";
+              }
+            });
           },
           setTransition: function (speed) {
-            let swiper = this;
-            for (let i = 0; i < swiper.slides.length; i++) {
-              swiper.slides[i].style.transition = speed + "ms";
-              swiper.slides[i].querySelector(".slide-bgimg").style.transition =
-                speed + "ms";
-            }
+            const swiper = this;
+            // Apply transition duration to slides and background images
+            swiper.slides.forEach((slide) => {
+              slide.style.transition = speed + "ms";
+              const bgImg = slide.querySelector(".slide-bgimg");
+              if (bgImg) {
+                bgImg.style.transition = speed + "ms";
+              }
+            });
           },
         },
       };
@@ -264,12 +305,20 @@
           click: function () {
             mainSlider.autoplay.stop();
           },
+          slideChangeTransitionEnd: function () {
+            // Sync main slider when nav slider is clicked/dragged
+            if (mainSlider && this.realIndex !== mainSlider.realIndex) {
+              mainSlider.slideToLoop(this.realIndex, 300, false);
+            }
+          },
         },
       };
       let navSlider = new Swiper(navSliderSelector, navSliderOptions);
 
+      // Unidirectional control: main slider controls nav slider only
+      // This prevents circular controller conflicts that cause misalignment
       mainSlider.controller.control = navSlider;
-      navSlider.controller.control = mainSlider;
+      // navSlider.controller.control = mainSlider; // REMOVED - bidirectional causes issues
 
       // Image loading diagnostics for navigation thumbnails
       setTimeout(() => {
@@ -373,6 +422,8 @@
         height: 100%;
         background-position: center;
         background-size: cover;
+        /* Ensure transforms are applied correctly */
+        will-change: transform;
       }
 
       .swiper-slide .entity-img {
