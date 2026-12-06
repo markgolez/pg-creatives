@@ -11,7 +11,6 @@
   var pages = [
     { label: "Home", href: "index.html" },
     { label: "Gallery", href: "gallery.html" },
-    { label: "About Us", href: "aboutUs.html" },
     { label: "Pricing", href: "pricing.html" },
     { label: "Promotions", href: "promotions.html" },
   ];
