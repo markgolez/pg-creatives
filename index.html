@@ -589,7 +589,7 @@
       @import url("https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;700&display=swap");
 
       :root {
-        --color1: #333;
+        --color1: #fff;
         --color2: #fff;
       }
 
@@ -597,7 +597,7 @@
         font-family: "Red Hat Text", sans-serif;
         margin: 0;
         padding: 0;
-        background: var(--color1);
+        background: #fff;
         scroll-snap-type: y mandatory; /* Enables vertical snap scrolling */
         overflow-y: scroll; /* Enables scrolling */
         height: 100vh; /* Full viewport height */
@@ -658,21 +658,21 @@
       h2 {
         font-weight: 700;
         font-size: 3rem;
-        color: var(--color2);
+        color: #1a1a1a;
       }
 
       p {
         max-width: 52ch;
         line-height: 1.5;
         padding: 1em;
-        color: var(--color2);
+        color: #333;
       }
 
       a {
         display: inline-block;
         padding: 1em 3.5em;
-        background-color: var(--color1);
-        color: var(--color2);
+        background-color: #1a1a1a;
+        color: #fff;
         text-decoration: none;
         text-transform: uppercase;
         border-radius: 0.3em;
@@ -696,7 +696,7 @@
 
       .services-section > h2,
       p {
-        color: var(--color1);
+        color: #1a1a1a;
       }
 
       .services-section-wrapper {
@@ -743,14 +743,14 @@
         opacity: 0;
         margin: 3rem;
         display: flex;
-        height: 350px;
-        max-width: 230px;
+        height: 380px;
+        max-width: 300px;
         background-color: white;
         flex-direction: column;
         align-items: center;
         overflow: hidden;
         border-radius: 0.5em;
-        box-shadow: 0px 29px 38px -15px rgba(0, 0, 0, 0.43);
+        box-shadow: 0px 29px 38px -15px rgba(0, 0, 0, 0.15);
       }
 
       /* .card {
@@ -759,7 +759,7 @@
 
       .card > p,
       .card > h3 {
-        color: var(--color1);
+        color: #1a1a1a;
         margin: 0;
         padding: 0.5em, 2em;
         font-size: 1rem;
@@ -927,7 +927,7 @@
       .testi p {
         margin: 0.5rem;
         padding: 0.5rem;
-        color: var(--color1);
+        color: #333;
         line-height: 1.9;
         margin-top: 5px;
         font-size: 12px;
@@ -1152,19 +1152,14 @@
         padding: 0.5rem clamp(1.5rem, 6vw, 5rem) 1.5rem;
         overflow-x: auto;
         overflow-y: hidden;
-        scroll-snap-type: x proximity;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+        scroll-snap-type: none;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
         -webkit-overflow-scrolling: touch;
       }
 
       .bts-strip::-webkit-scrollbar {
-        height: 6px;
-      }
-
-      .bts-strip::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.3);
-        border-radius: 3px;
+        display: none;
       }
 
       .bts-strip:focus-visible {
@@ -1181,7 +1176,6 @@
         border-radius: 0.5em;
         background: #2a2a2a;
         box-shadow: 0 20px 30px -18px rgba(0, 0, 0, 0.7);
-        scroll-snap-align: center;
       }
 
       .bts-strip img {
@@ -1227,14 +1221,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background:
-          radial-gradient(
-            circle at 15% 20%,
-            rgba(255, 255, 255, 0.06),
-            transparent 45%
-          ),
-          #151515;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: #fff;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
         text-align: center;
       }
 
@@ -1246,13 +1234,14 @@
 
       .about-inner h2 {
         margin: 0 0 1rem;
+        color: #1a1a1a;
       }
 
       .about-lead {
         max-width: 62ch;
         margin: 0 auto 1rem;
         padding: 0;
-        color: rgba(255, 255, 255, 0.72);
+        color: #555;
         font-size: 1rem;
         line-height: 1.7;
       }
@@ -1266,14 +1255,14 @@
       }
 
       .team-card {
-        width: 250px;
+        width: 420px;
         max-width: 100%;
         margin: 0;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(0, 0, 0, 0.08);
         border-radius: 0.75rem;
-        background: #1e1e1e;
-        box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.8);
+        background: #fff;
+        box-shadow: 0 24px 40px -26px rgba(0, 0, 0, 0.15);
       }
 
       .team-card figure {
@@ -1299,14 +1288,14 @@
 
       .team-body h3 {
         margin: 0 0 0.35rem;
-        color: #fff;
+        color: #1a1a1a;
         font-size: 1.1rem;
       }
 
       .team-body p {
         margin: 0;
         padding: 0;
-        color: rgba(255, 255, 255, 0.62);
+        color: #666;
         font-size: 0.88rem;
         line-height: 1.55;
       }
@@ -1316,8 +1305,8 @@
         margin-top: 2.25rem;
         padding: 0.8rem 2.2rem;
         border-radius: 0.3em;
-        background: #fff;
-        color: #1a1a1a;
+        background: #1a1a1a;
+        color: #fff;
         text-decoration: none;
         text-transform: uppercase;
         font-weight: 700;
@@ -1330,7 +1319,7 @@
 
       .about-cta:hover,
       .about-cta:focus-visible {
-        background: #e9e9e9;
+        background: #333;
         transform: translateY(-1px);
       }
 
@@ -1548,66 +1537,79 @@
         var strip = document.querySelector(".bts-strip");
         if (!strip) return;
 
-        var AUTO_DELAY = 3200;
+        var originals = Array.prototype.slice.call(strip.children);
+        if (!originals.length) return;
+
+        // Duplicate the photos once so the marquee can loop seamlessly.
+        var fragment = document.createDocumentFragment();
+        originals.forEach(function (item) {
+          var clone = item.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          Array.prototype.forEach.call(
+            clone.querySelectorAll("img"),
+            function (img) {
+              img.alt = "";
+              img.loading = "lazy";
+            },
+          );
+          fragment.appendChild(clone);
+        });
+        strip.appendChild(fragment);
+
         var reduceMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         );
-        var timer = null;
+        var SPEED = 80; // pixels per second - increased for smoother continuous scroll
+        var loopWidth = 0;
+        var frame = null;
+        var lastTime = null;
         var paused = false;
+        var inView = false;
+        var debug = (window.__btsDebug = { ticks: 0, elapsed: 0 });
 
-        function cardStep() {
-          var figure = strip.querySelector("figure");
-          var styles = window.getComputedStyle(strip);
-          var gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-          return figure
-            ? figure.getBoundingClientRect().width + gap
-            : strip.clientWidth * 0.8;
+        function measureLoop() {
+          var firstClone = strip.children[originals.length];
+          loopWidth = firstClone
+            ? firstClone.offsetLeft - originals[0].offsetLeft
+            : 0;
         }
 
-        function advance() {
-          var maxScroll = strip.scrollWidth - strip.clientWidth;
-          if (maxScroll <= 0) return;
-
-          if (strip.scrollLeft >= maxScroll - 4) {
-            strip.scrollTo({ left: 0, behavior: "smooth" });
-            return;
+        function normalize() {
+          if (loopWidth > 0 && strip.scrollLeft >= loopWidth) {
+            strip.scrollLeft -= loopWidth;
           }
+        }
 
-          strip.scrollBy({
-            left: Math.min(cardStep(), maxScroll - strip.scrollLeft),
-            behavior: "smooth",
-          });
+        function tick(now) {
+          debug.ticks++;
+          debug.paused = paused;
+          debug.inView = inView;
+          debug.loopWidth = loopWidth;
+          if (!paused && !document.hidden && loopWidth > 0) {
+            if (lastTime === null) lastTime = now;
+            var elapsed = Math.min(now - lastTime, 50);
+            debug.elapsed = elapsed;
+            lastTime = now;
+            strip.scrollLeft += (SPEED * elapsed) / 1000;
+            normalize();
+          } else {
+            lastTime = null;
+          }
+          frame = window.requestAnimationFrame(tick);
         }
 
         function start() {
-          if (timer || reduceMotion.matches) return;
-          timer = window.setInterval(function () {
-            if (!paused && !document.hidden) advance();
-          }, AUTO_DELAY);
+          if (frame !== null || reduceMotion.matches || !inView) return;
+          measureLoop();
+          frame = window.requestAnimationFrame(tick);
         }
 
         function stop() {
-          if (!timer) return;
-          window.clearInterval(timer);
-          timer = null;
+          if (frame === null) return;
+          window.cancelAnimationFrame(frame);
+          frame = null;
+          lastTime = null;
         }
-
-        document.querySelectorAll(".bts-btn").forEach(function (button) {
-          button.addEventListener("click", function () {
-            var direction =
-              button.getAttribute("data-dir") === "next" ? 1 : -1;
-            strip.scrollBy({
-              left: direction * Math.min(strip.clientWidth * 0.8, 720),
-              behavior: "smooth",
-            });
-
-            // Let manual navigation finish before auto-swipe resumes.
-            paused = true;
-            window.setTimeout(function () {
-              paused = false;
-            }, 1200);
-          });
-        });
 
         function pause() {
           paused = true;
@@ -1617,30 +1619,57 @@
           paused = false;
         }
 
+        document.querySelectorAll(".bts-btn").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var direction =
+              button.getAttribute("data-dir") === "next" ? 1 : -1;
+            var figure = originals[0];
+            var styles = window.getComputedStyle(strip);
+            var gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+            var step = figure
+              ? figure.getBoundingClientRect().width + gap
+              : strip.clientWidth * 0.8;
+
+            paused = true;
+            strip.scrollBy({
+              left: direction * Math.min(step * 2, 720),
+              behavior: "smooth",
+            });
+            window.setTimeout(function () {
+              paused = false;
+            }, 700);
+          });
+        });
+
         strip.addEventListener("pointerenter", pause);
         strip.addEventListener("pointerleave", resume);
         strip.addEventListener("focusin", pause);
         strip.addEventListener("focusout", resume);
         strip.addEventListener("touchstart", pause, { passive: true });
         strip.addEventListener("touchend", resume, { passive: true });
+        strip.addEventListener("scroll", normalize, { passive: true });
 
-        // Only auto-swipe while the photo strip is visible on screen.
+        // Only run the marquee while the photo strip is on screen.
         if ("IntersectionObserver" in window) {
           new IntersectionObserver(
             function (entries) {
               entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
+                inView = entry.isIntersecting;
+                if (inView) {
                   start();
                 } else {
                   stop();
                 }
               });
             },
-            { threshold: 0.25 },
+            { threshold: 0.15 },
           ).observe(strip);
         } else {
+          inView = true;
           start();
         }
+
+        window.addEventListener("resize", measureLoop);
 
         if (reduceMotion.addEventListener) {
           reduceMotion.addEventListener("change", function () {
