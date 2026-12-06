@@ -1552,24 +1552,21 @@
           fig.style.transitionDelay = (i * 150) + "ms";
         });
 
-        // Duplicate the photos multiple times so the marquee can loop
-        // seamlessly without ever showing empty space at the end.
-        for (var dup = 0; dup < 2; dup++) {
-          var fragment = document.createDocumentFragment();
-          originals.forEach(function (item) {
-            var clone = item.cloneNode(true);
-            clone.setAttribute("aria-hidden", "true");
-            Array.prototype.forEach.call(
-              clone.querySelectorAll("img"),
-              function (img) {
-                img.alt = "";
-                img.loading = "lazy";
-              },
-            );
-            fragment.appendChild(clone);
-          });
-          strip.appendChild(fragment);
-        }
+        // Duplicate the photos once so the marquee can loop seamlessly.
+        var fragment = document.createDocumentFragment();
+        originals.forEach(function (item) {
+          var clone = item.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          Array.prototype.forEach.call(
+            clone.querySelectorAll("img"),
+            function (img) {
+              img.alt = "";
+              img.loading = "lazy";
+            },
+          );
+          fragment.appendChild(clone);
+        });
+        strip.appendChild(fragment);
 
         var reduceMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
