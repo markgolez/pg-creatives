@@ -218,6 +218,11 @@
     font-size: 0.7rem;
     border-bottom: 0;
   }
+
+  /* Hide "Creatives" text on mobile to keep PG + links on one line */
+  #site-nav .nav-brand-text {
+    display: none;
+  }
 }
 
 /* ---------- Mobile layout with JavaScript (hamburger) ---------- */
@@ -232,6 +237,11 @@
 
   #site-nav.nav-ready .nav-toggle {
     display: block;
+  }
+
+  /* Show "Creatives" when hamburger menu is active (links in dropdown) */
+  #site-nav.nav-ready .nav-brand-text {
+    display: inline-block;
   }
 
   #site-nav.nav-ready .nav-links {
