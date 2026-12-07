@@ -42,9 +42,7 @@
     <div class="main-section first snap">
       <h1 class="hidden">PG Creatives</h1>
       <p class="hidden">Preserving Memories Forever</p>
-      <a href="gallery.html" class="hidden"
-        >Gallery</a
-      >
+      <a href="gallery.html" class="hidden">Gallery</a>
     </div>
     <div class="blank snap">
       <section class="services-section hidden">
@@ -261,7 +259,11 @@
       </div>
     </section>
     <!-- About Us -->
-    <section class="about-section snap" id="about" aria-labelledby="about-title">
+    <section
+      class="about-section snap"
+      id="about"
+      aria-labelledby="about-title"
+    >
       <div class="about-inner">
         <h2 id="about-title" class="hidden">About Us</h2>
         <p class="about-lead hidden">
@@ -287,8 +289,7 @@
             <div class="team-body">
               <h3>Pearly Golez</h3>
               <p>
-                Lead Photographer with years of experience in capturing
-                moments.
+                Lead Photographer with years of experience in capturing moments.
               </p>
             </div>
           </article>
@@ -302,7 +303,9 @@
             </figure>
             <div class="team-body">
               <h3>Mark Golez</h3>
-              <p>Creative Director bringing unique perspectives to every shot.</p>
+              <p>
+                Creative Director bringing unique perspectives to every shot.
+              </p>
             </div>
           </article>
         </div>
@@ -571,7 +574,7 @@
 
       cardData.forEach((card) => {
         const cardElement = document.createElement("div");
-        cardElement.classList.add("item", "hidden");
+        cardElement.classList.add("service-card", "hidden");
 
         cardElement.innerHTML = `
           <div class="img ${card.imgClass}" style="background-image: url(${card.imgUrl})"></div>
@@ -702,6 +705,8 @@
 
       .services-section-wrapper {
         width: 100%;
+        max-width: none;
+        padding: 0;
         display: flex;
         flex-direction: column;
         background-image: url(https://i.postimg.cc/gcQ0Mwv7/X-K09159-Edit.jpg);
@@ -723,10 +728,12 @@
 
       .second {
         width: 100%;
+        min-height: auto; /* let the card grid size to content, not full viewport */
         flex-wrap: wrap;
         display: flex;
         flex-direction: row;
         justify-content: center;
+        align-items: stretch; /* all service cards share the same height */
         gap: 1.5rem;
         padding: 0 1.5rem 2rem;
       }
@@ -752,38 +759,53 @@
         margin-bottom: 2em;
       }
 
-      .item {
-        opacity: 0;
-        margin: 1.5rem;
+      .service-card {
         display: flex;
-        height: 360px;
-        max-width: 280px;
-        background-color: white;
         flex-direction: column;
-        align-items: center;
+        flex: 1 1 280px;
+        max-width: 360px;
         overflow: hidden;
         border-radius: 0.5em;
         box-shadow: 0px 29px 38px -15px rgba(0, 0, 0, 0.15);
-      }
-
-      /* .card {
-        border-radius: 0.5em;
-      } */
-
-      .card > p,
-      .card > h3 {
-        color: #1a1a1a;
         margin: 0;
-        padding: 0.5em, 2em;
-        font-size: 1rem;
       }
 
-      .card > h3 {
-        margin-top: 0.5em;
+      .service-card .card {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1rem 1rem 1.25rem;
+        text-align: center;
       }
 
-      .card > p {
-        min-height: 60px;
+      .service-card .card > h3 {
+        margin: 0.5rem 0 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        line-height: 1.2;
+      }
+
+      .service-card .card > p {
+        margin: 0 0 1rem;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: #1a1a1a;
+      }
+
+      .service-card .card > a {
+        margin-top: auto; /* pin the gallery button to the bottom of the card */
+        margin-bottom: 1rem; /* consistent gap from the bottom of every card */
+        display: inline-block;
+        padding: 0.6em 1.6em;
+        background: #1a1a1a;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 0.3em;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
       }
 
       .img {
@@ -829,9 +851,6 @@
       }
 
       @media (max-width: 800px) {
-        .item {
-          height: 340px;
-        }
         .first h1 {
           font-size: 3rem;
         }
@@ -1585,9 +1604,10 @@
 
         function measureLoop() {
           var firstClone = track.children[originals.length];
-          loopWidth = firstClone && originals[0]
-            ? firstClone.offsetLeft - originals[0].offsetLeft
-            : 0;
+          loopWidth =
+            firstClone && originals[0]
+              ? firstClone.offsetLeft - originals[0].offsetLeft
+              : 0;
         }
 
         function render() {
@@ -1641,8 +1661,7 @@
 
         document.querySelectorAll(".bts-btn").forEach(function (button) {
           button.addEventListener("click", function () {
-            var direction =
-              button.getAttribute("data-dir") === "next" ? 1 : -1;
+            var direction = button.getAttribute("data-dir") === "next" ? 1 : -1;
             var figure = originals[0];
             var styles = window.getComputedStyle(track);
             var gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
