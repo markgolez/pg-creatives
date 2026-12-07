@@ -14,6 +14,10 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
     />
     <link rel="stylesheet" href="nav.css?v=3" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Red+Hat+Text:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
     <script
       async
@@ -582,8 +586,6 @@
 
     <!-- Body Styles -->
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;700&display=swap");
-
       :root {
         --color1: #fff;
         --color2: #fff;
@@ -1150,20 +1152,17 @@
       }
 
       .bts-strip {
-        display: flex;
-        gap: 1rem;
         margin-top: 2rem;
-        padding: 0.5rem clamp(1.5rem, 6vw, 5rem) 1.5rem;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: none;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        -webkit-overflow-scrolling: touch;
+        padding: 0.5rem 0 1.5rem;
+        overflow: hidden;
       }
 
-      .bts-strip::-webkit-scrollbar {
-        display: none;
+      .bts-track {
+        display: flex;
+        gap: 1rem;
+        width: max-content;
+        padding: 0 clamp(1.5rem, 6vw, 5rem);
+        will-change: transform;
       }
 
       .bts-strip:focus-visible {
@@ -1171,7 +1170,7 @@
         outline-offset: -2px;
       }
 
-      .bts-strip figure {
+      .bts-track figure {
         flex: 0 0 auto;
         width: 260px;
         height: 340px;
@@ -1182,7 +1181,7 @@
         box-shadow: 0 20px 30px -18px rgba(0, 0, 0, 0.7);
       }
 
-      .bts-strip img {
+      .bts-track img {
         display: block;
         width: 100%;
         height: 100%;
@@ -1193,13 +1192,13 @@
           filter 0.5s ease;
       }
 
-      .bts-strip figure:hover img {
+      .bts-track figure:hover img {
         transform: scale(1.05);
         filter: saturate(1.1);
       }
 
       @media (max-width: 800px) {
-        .bts-strip figure {
+        .bts-track figure {
           width: 200px;
           height: 270px;
         }
@@ -1207,7 +1206,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .bts-btn,
-        .bts-strip img {
+        .bts-track img {
           transition: none;
         }
       }
@@ -1541,19 +1540,17 @@
         var strip = document.querySelector(".bts-strip");
         if (!strip) return;
 
-        var originals = Array.prototype.slice.call(strip.children);
+        var track = document.createElement("div");
+        track.className = "bts-track";
+        while (strip.firstChild) {
+          track.appendChild(strip.firstChild);
+        }
+        strip.appendChild(track);
+
+        var originals = Array.prototype.slice.call(track.children);
         if (!originals.length) return;
 
-        // Initially hide all figures for sequential reveal
-        originals.forEach(function (fig, i) {
-          fig.style.opacity = "0";
-          fig.style.transform = "translateX(-40px)";
-          fig.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-          fig.style.transitionDelay = (i * 150) + "ms";
-        });
-
         // Duplicate the photos once so the marquee can loop seamlessly.
-        var fragment = document.createDocumentFragment();
         originals.forEach(function (item) {
           var clone = item.cloneNode(true);
           clone.setAttribute("aria-hidden", "true");
@@ -1564,54 +1561,49 @@
               img.loading = "lazy";
             },
           );
-          fragment.appendChild(clone);
+          track.appendChild(clone);
         });
-        strip.appendChild(fragment);
 
         var reduceMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         );
-        var SPEED = 80; // pixels per second - increased for smoother continuous scroll
+        var SPEED = 70; // pixels per second for a smooth, continuous marquee
         var loopWidth = 0;
+        var offset = 0;
         var frame = null;
         var lastTime = null;
         var paused = false;
         var inView = false;
-        var revealed = false;
-        var debug = (window.__btsDebug = { ticks: 0, elapsed: 0 });
 
         function measureLoop() {
-          var firstClone = strip.children[originals.length];
-          loopWidth = firstClone
+          var firstClone = track.children[originals.length];
+          loopWidth = firstClone && originals[0]
             ? firstClone.offsetLeft - originals[0].offsetLeft
             : 0;
         }
 
-        function normalize() {
-          if (loopWidth > 0 && strip.scrollLeft >= loopWidth) {
-            strip.scrollLeft -= loopWidth;
+        function render() {
+          if (loopWidth > 0) {
+            offset %= loopWidth;
+            if (offset < 0) offset += loopWidth;
           }
+          track.style.transform = "translate3d(" + -offset + "px, 0, 0)";
         }
 
         function tick(now) {
-          debug.ticks++;
-          debug.paused = paused;
-          debug.inView = inView;
-          debug.loopWidth = loopWidth;
           if (!paused && !document.hidden && loopWidth > 0) {
             if (lastTime === null) lastTime = now;
             var elapsed = Math.min(now - lastTime, 50);
-            debug.elapsed = elapsed;
             lastTime = now;
-            strip.scrollLeft += (SPEED * elapsed) / 1000;
-            normalize();
+            offset += (SPEED * elapsed) / 1000;
+            render();
           } else {
             lastTime = null;
           }
           frame = window.requestAnimationFrame(tick);
         }
 
-        function startMarquee() {
+        function start() {
           if (frame !== null || reduceMotion.matches || !inView) return;
           measureLoop();
           frame = window.requestAnimationFrame(tick);
@@ -1632,18 +1624,11 @@
           paused = false;
         }
 
-        function revealImages() {
-          if (revealed) return;
-          revealed = true;
-          originals.forEach(function (fig) {
-            fig.style.opacity = "1";
-            fig.style.transform = "translateX(0)";
-          });
-          // Start marquee after all images are revealed (last image delay + transition duration)
-          var lastIndex = originals.length - 1;
-          var lastDelay = lastIndex * 150;
-          var transitionDuration = 600;
-          setTimeout(startMarquee, lastDelay + transitionDuration + 200);
+        function updateVisibility() {
+          var rect = strip.getBoundingClientRect();
+          inView = rect.bottom > 0 && rect.top < window.innerHeight;
+          if (inView) start();
+          else stop();
         }
 
         document.querySelectorAll(".bts-btn").forEach(function (button) {
@@ -1651,20 +1636,18 @@
             var direction =
               button.getAttribute("data-dir") === "next" ? 1 : -1;
             var figure = originals[0];
-            var styles = window.getComputedStyle(strip);
+            var styles = window.getComputedStyle(track);
             var gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
             var step = figure
               ? figure.getBoundingClientRect().width + gap
               : strip.clientWidth * 0.8;
 
             paused = true;
-            strip.scrollBy({
-              left: direction * Math.min(step * 2, 720),
-              behavior: "smooth",
-            });
+            offset += direction * Math.min(step * 2, 720);
+            render();
             window.setTimeout(function () {
               paused = false;
-            }, 700);
+            }, 400);
           });
         });
 
@@ -1674,7 +1657,6 @@
         strip.addEventListener("focusout", resume);
         strip.addEventListener("touchstart", pause, { passive: true });
         strip.addEventListener("touchend", resume, { passive: true });
-        strip.addEventListener("scroll", normalize, { passive: true });
 
         // Only run the marquee while the photo strip is on screen.
         if ("IntersectionObserver" in window) {
@@ -1682,36 +1664,34 @@
             function (entries) {
               entries.forEach(function (entry) {
                 inView = entry.isIntersecting;
-                if (inView) {
-                  // First entry: reveal the photos, then auto-play once the
-                  // reveal transition finishes. Re-entry: the strip was only
-                  // stopped (not reset) on scroll-out, so resume immediately.
-                  if (revealed) {
-                    startMarquee();
-                  } else {
-                    revealImages();
-                  }
-                } else {
-                  stop();
-                }
+                if (inView) start();
+                else stop();
               });
             },
-            { threshold: 0.15 },
+            { threshold: 0.1 },
           ).observe(strip);
         } else {
           inView = true;
-          revealImages();
+          start();
         }
 
-        window.addEventListener("resize", measureLoop);
+        window.addEventListener("resize", function () {
+          measureLoop();
+          render();
+        });
+        window.addEventListener("load", function () {
+          measureLoop();
+          render();
+          updateVisibility();
+        });
+        measureLoop();
+        render();
+        updateVisibility();
 
         if (reduceMotion.addEventListener) {
           reduceMotion.addEventListener("change", function () {
-            if (reduceMotion.matches) {
-              stop();
-            } else {
-              startMarquee();
-            }
+            if (reduceMotion.matches) stop();
+            else start();
           });
         }
       })();
