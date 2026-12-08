@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -13,7 +13,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="nav.css?v=3" />
+    <link rel="stylesheet" href="nav.css?v=4" />
     <link
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Red+Hat+Text:wght@400;500;700&display=swap"
       rel="stylesheet"
@@ -269,11 +269,11 @@
         <p class="about-lead hidden">
           Welcome to PG Creatives, where every moment is transformed into a
           timeless memory. With years of experience in portrait, event, and
-          creative photography, our mission is to capture the essence of life’s
+          creative photography, our mission is to capture the essence of life's
           most precious moments with elegance and creativity.
         </p>
         <p class="about-lead hidden">
-          We believe that every image tells a unique story, and we’re here to
+          We believe that every image tells a unique story, and we're here to
           help you preserve yours with professional, high-quality photography
           services.
         </p>
@@ -717,13 +717,15 @@
 
       .services-header {
         width: 100%;
-        padding: 2rem 1.5rem 1rem;
+        padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem clamp(1.5rem, 3vw, 2.5rem);
         text-align: center;
       }
 
       .services-header h2 {
         color: #fff;
         margin: 0;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
       }
 
       .second {
@@ -1724,6 +1726,6 @@
         }
       })();
     </script>
-    <script src="nav.js?v=3"></script>
+    <script src="nav.js?v=4"></script>
   </body>
 </html>
