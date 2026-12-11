@@ -883,28 +883,26 @@
     </style>
     <!----- Fade in animation ----- -->
     <script>
-      // JavaScript: Scroll-triggered animation after the page fully loads
-      window.addEventListener("load", () => {
-        setTimeout(() => {
-          const observer = new IntersectionObserver(
-            (entries, observer) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("visible"); // Add 'visible' class when in view
-                  observer.unobserve(entry.target); // Stop observing after the animation triggers
-                }
-              });
-            },
-            { threshold: 0.1 }, // Trigger when 10% of the element is visible
-          );
+      // JavaScript: Fade in text after DOM is ready (not waiting for all resources)
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible"); // Add 'visible' class when in view
+                observer.unobserve(entry.target); // Stop observing after the animation triggers
+              }
+            });
+          },
+          { threshold: 0 } // Trigger when element enters viewport (even if already visible)
+        );
 
-          // Observe all hidden elements
-          const hiddenElements = document.querySelectorAll(".hidden");
-          hiddenElements.forEach((el, index) => {
-            el.style.transitionDelay = `${index * 0.1}s`; // Add staggered delay
-            observer.observe(el);
-          });
-        }, 800);
+        // Observe all hidden elements
+        const hiddenElements = document.querySelectorAll(".hidden");
+        hiddenElements.forEach((el, index) => {
+          el.style.transitionDelay = `${index * 0.1}s`; // Add staggered delay
+          observer.observe(el);
+        });
       });
     </script>
 
