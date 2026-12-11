@@ -836,7 +836,8 @@
         transform: translateY(30px); /* Slight downward shift */
         transition:
           opacity 0.6s ease,
-          transform 0.6s ease; /* Add transition */
+          transform 0.6s ease-out; /* Add transition */
+        will-change: transform; /* Optimize animation performance */
       }
 
       /* Visible class (when element is in view) */
